@@ -2613,15 +2613,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^26.6.11":
-  version: 26.6.11
-  resolution: "@types/node@npm:26.6.11"
-  dependencies:
-    undici-types: "npm:~8.9.0"
-  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
-  languageName: node
-  linkType: hard
-
 "@types/node@npm:^8.5.7":
   version: 8.10.66
   resolution: "@types/node@npm:8.10.66"
@@ -2934,11 +2925,11 @@ __metadata:
   linkType: hard
 
 "baseline-browser-mapping@npm:^2.11.37":
-  version: 2.11.41
-  resolution: "baseline-browser-mapping@npm:2.11.41"
+  version: 2.11.40
+  resolution: "baseline-browser-mapping@npm:2.11.40"
   bin:
     baseline-browser-mapping: dist/cli.cjs
-  checksum: 10c0/1106ca5d3888d57b2fe11848c262176993e14015e589a9a3cf3e5f015c921cca4e15d773a03876f497e02ad85085bc4507ecce38569c073f438c121e7eb1208f
+  checksum: 10c0/3b4a06351ae190e49d8544f77892b59293ab00c1c48e50c15ecc25bb1ec9ecc6290f26c32b0ba7a5e03f06f14e41b3a4e13fb84ad501d08d59f1afcddb2cb1de
   languageName: node
   linkType: hard
 

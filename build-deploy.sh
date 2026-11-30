@@ -1,5 +1,5 @@
 #!/bin/bash
-npmCheckUpdatesAndInstall() {
+yarnCheckUpdatesAndInstall() {
     touch ./yarn.log; yarn set version stable; yarn install > ./yarn.log; yarn dlx npm-check-updates -u -x /^@angular\/.*$/ /^typescript$/ &> ./yarn.log; yarn install &> ./yarn.log; return 0;
 }
 updateBrowsersList() {
@@ -14,4 +14,4 @@ build() {
 deploy() {
     rm -r ../publish/mynsweepr-angular; cp -r dist/mynsweepr-angular/browser/ ../publish/mynsweepr-angular/; 
 }
-yyanpmCheckUpdatesAndInstall && updateBrowsersList && build && deploy && echo "DONE with ${dirname $PWD}";
+yarnCheckUpdatesAndInstall && updateBrowsersList && build && deploy && echo "DONE";
