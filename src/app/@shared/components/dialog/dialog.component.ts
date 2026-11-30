@@ -8,8 +8,13 @@ import {
   ChangeDetectionStrategy,
 } from "@angular/core";
 import { DialogService } from "./dialog.service";
-import { Utils } from "../../../../mynsweepr/classes/utils";
+import { Utils } from "@classes/utils";
 
+/**
+ * Represents a dialog component that can be opened and closed, with support for dynamic content and event handling.
+ * It integrates with the DialogService to manage dialog instances and provides methods for opening and closing the dialog.
+ * The component also handles keyboard events, such as closing the dialog when the Escape key is pressed.
+ */
 @Component({
   selector: "app-dialog",
   templateUrl: "./dialog.component.html",
@@ -23,14 +28,23 @@ export class DialogComponent implements OnInit {
     public element: ElementRef,
   ) { }
 
+  /** Gets the unique identifier for the dialog. */
   public readonly id = input<string>();
+  /** Gets the title for the dialog. */
   public readonly title = input<string>();
+  /** Gets the CSS classes for the dialog. */
   public readonly classes = input<{
     [key: string]: boolean;
   }>();
 
+  /** Emitted when the dialog is closed. */
   public readonly closed = output<string>();
 
+  /**
+   * Handles the keyboard event when a key is released.
+   * If the Escape key is pressed, the dialog will be closed.
+   * @param event The keyboard event triggered when a key is released.
+   */
   @HostListener("keyup", ["$event"])
   public dialogKeyup(event: KeyboardEvent) {
     if (event && event.key === "Escape") {
@@ -38,8 +52,16 @@ export class DialogComponent implements OnInit {
     }
   }
 
+  /**
+   * Stores the element that was focused before the dialog was opened, allowing focus 
+   * to be restored when the dialog is closed.
+   */
   public previouslyFocused: Element | null = null;
 
+  /**
+   * Initializes the dialog component and registers it with the DialogService using its unique identifier.
+   * Throws an error if the dialog id is not defined.
+   */
   ngOnInit() {
     const id = this.id() ?? "";
     if (!id) {
@@ -48,6 +70,10 @@ export class DialogComponent implements OnInit {
     this.dialogService.register(id, this);
   }
 
+  /**
+   * Opens the dialog by setting the 'show' class to true and focusing on the first focusable element within the dialog.
+   * Throws an error if the dialog classes are not defined.
+   */
   open() {
     this.previouslyFocused = document.activeElement;
     const classes = this.classes();
@@ -58,6 +84,11 @@ export class DialogComponent implements OnInit {
     this.element.nativeElement.querySelector("a[href],input,button,select").focus();
   }
 
+  /**
+   * Closes the dialog by setting the 'show' class to false and restoring focus to the previously focused element.
+   * Emits the 'closed' event with the dialog's id if the dialog was open before closing.
+   * Throws an error if the dialog classes are not defined or if the dialog id is not defined.
+   */
   close() {
     const classes = this.classes();
     if (!classes) {

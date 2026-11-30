@@ -1,13 +1,42 @@
 import { EventEmitter } from "@angular/core";
 import { Coords, Difficulty, Minecell } from "./index.js";
 
+/**
+ * Represents the game board for the Minesweeper game, containing a grid of cells and managing their state.
+ */
 export class Mineboard {
+  /**
+   * An event emitter that notifies subscribers when the number of remaining mines changes.
+   */
   remainingChanged: EventEmitter<number>;
+
+  /**
+   * An event emitter that notifies subscribers when the active coordinates change.
+   */
   activeCoordsChanged: EventEmitter<Coords>;
+
+  /**
+   * The `cells` property holds the array of `Minecell` instances that represent the individual cells on the Minesweeper game board.
+   */
   cells: Minecell[] = [];
+
+  /**
+   * A two-dimensional array that organizes the `Minecell` instances by their x and y coordinates for easy access.
+   * The first dimension represents the x-coordinate, and the second dimension represents the y-coordinate.
+   */
   cellsByCoords?: Minecell[][] = [];
+
+  /**
+   * The `difficulty` property holds the configuration for the game board, including its width, height, and type.
+   * It is used to determine the size of the board and the number of mines to place.
+   */
   difficulty: Partial<Difficulty> = {};
+
   private activeCoordsField: Coords;
+
+  /**
+   * Gets or sets the active coordinates on the game board.
+   */
   public get activeCoords(): Coords {
     return this.activeCoordsField;
   }
@@ -95,30 +124,48 @@ export class Mineboard {
       }
     }
   }
+
   private sortCells(): void {
     const isNotSorted = this.cells.some((c, i) => c.index !== i);
     if (isNotSorted) {
       this.cells = this.cells.sort((a: Minecell, b: Minecell) => (a.index || 0) - (b.index || 0));
     }
   }
+
   private createCell(cell: Partial<Minecell>): Minecell {
     const newCell = new Minecell(cell);
     newCell.hasFlagChanged.subscribe(this.cellChanged.bind(this));
     newCell.isHiddenChanged.subscribe(this.cellChanged.bind(this));
     return newCell;
   }
+  
   private cellChanged(cel: Minecell) {
     const minesRemaining =
       this.cells.filter((cell) => cell.hasMine).length -
       this.cells.filter((cell) => cell.hasFlag).length;
     this.remainingChanged.emit(minesRemaining);
   }
+  
+  /**
+   * Builds the game board by initializing the cell grid, generating mines and their values, 
+   * creating `Minecell` instances, and sorting them.
+   * This method should be called after setting the `difficulty` property to ensure the board is constructed correctly.
+   * It emits the `remainingChanged` event to notify subscribers of the initial number of remaining mines.
+   * It also sets up the `cellsByCoords` array for easy access to cells by their coordinates.
+   */
   public buildBoard(): void {
     this.initialize();
     this.generate();
     this.buildCells();
     this.sortCells();
   }
+
+  /**
+   * Retrieves a cell from the game board by its index or coordinates.
+   * @param indexOrX The index number or x-coordinate of the cell to retrieve.
+   * @param y The y-coordinate of the cell to retrieve.
+   * @returns The `Minecell` instance at the specified coordinates, or `undefined` if it does not exist.
+   */
   public getCell(indexOrX: number, y: number | undefined): Minecell | undefined {
     const maxX = this.difficulty.width || 9;
     const maxY = this.difficulty.height || 9;
@@ -147,6 +194,13 @@ export class Mineboard {
     }
     return undefined;
   }
+  /**
+   * Sets a cell on the game board by its index or coordinates.
+   * @param indexOrX The index number or x-coordinate of the cell to set.
+   * @param yOrCell The y-coordinate or the cell instance to set.
+   * @param cell The cell instance to set.
+   * @returns The `Mineboard` instance for chaining.
+   */
   public setCell(
     indexOrX: number,
     yOrCell: number | Minecell | undefined,

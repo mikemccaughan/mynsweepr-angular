@@ -1,8 +1,19 @@
 import { EventEmitter } from "@angular/core";
-
+/**
+ * Represents a single cell in the Minesweeper game board.
+ */
 export class Minecell {
+
+  /**
+   * An event emitter that notifies subscribers when the `isHidden` property changes.
+   * This allows components to react to changes in the visibility of the cell, such as updating the UI.
+   */
   isHiddenChanged: EventEmitter<Minecell>;
+
   private isHiddenField: boolean = true;
+  /**
+   * Gets or sets the visibility state of the cell. If `true`, the cell is hidden; if `false`, the cell is revealed.
+   */
   public get isHidden(): boolean {
     return this.isHiddenField;
   }
@@ -15,8 +26,15 @@ export class Minecell {
     }
   }
 
+  /**
+   * An event emitter that notifies subscribers when the `hasFlag` property changes.
+   * This allows components to react to changes in the flag state of the cell, such as updating the UI.
+   */
   hasFlagChanged: EventEmitter<Minecell>;
   private hasFlagField: boolean = false;
+  /**
+   * Gets or sets the flag state of the cell. If `true`, the cell has a flag; if `false`, it does not.
+   */
   public get hasFlag(): boolean {
     return this.hasFlagField;
   }
@@ -29,8 +47,16 @@ export class Minecell {
     }
   }
 
+  /**
+   * An event emitter that notifies subscribers when the `isActive` property changes.
+   * This allows components to react to changes in the active state of the cell, such as updating the UI.
+   */
   isActiveChanged: EventEmitter<Minecell>;
   private isActiveField: boolean = false;
+  /**
+   * Gets or sets the active state of the cell. If `true`, the cell is currently active (selected); if `false`, it is not.
+   * When the active state changes, the `isActiveChanged` event emitter is triggered to notify subscribers of the change.
+   */
   public get isActive(): boolean {
     return this.isActiveField;
   }
@@ -43,16 +69,38 @@ export class Minecell {
     }
   }
 
+  /**
+   * Gets or sets the index of the cell in the game board.
+   */
   index: number = -1;
+  /**
+   * Gets or sets the value of the cell. A negative value indicates that the cell contains a mine, 
+   * while a non-negative value indicates the number of adjacent mines.
+   */
   value: number = 0;
+  /**
+   * Gets or sets the x-coordinate of the cell in the game board.
+   */
   x: number = -1;
+  /**
+   * Gets or sets the y-coordinate of the cell in the game board.
+   */
   y: number = -1;
+
+  /**
+   * Gets the number of adjacent mines for the cell, if it is not a mine.
+   */
   get nearby(): number | null {
     return this.value >= 0 ? this.value : null;
   }
+  /**
+   * Determines whether the cell contains a mine based on its value.
+   * @returns `true` if the cell contains a mine (value < 0); otherwise, `false`.
+   */
   get hasMine(): boolean {
     return this.value < 0;
   }
+
   constructor(cell?: Partial<Minecell>) {
     if (cell) {
       this.isHidden = typeof cell.isHidden === "boolean" ? cell.isHidden : true;
@@ -66,6 +114,10 @@ export class Minecell {
     this.hasFlagChanged = new EventEmitter<Minecell>();
     this.isActiveChanged = new EventEmitter<Minecell>();
   }
+  /**
+   * Gets the CSS classes for the cell based on its state.
+   * @returns An object mapping class names to boolean values indicating whether the class should be applied.
+   */
   get classes(): { [key: string]: boolean } {
     return {
       cell: true,
@@ -77,9 +129,17 @@ export class Minecell {
       mine: this.hasMine && !this.hasFlag,
     };
   }
+  /**
+   * Determines whether the cell is a flagged mine.
+   * @returns `true` if the cell has a flag and contains a mine; otherwise, `false`.
+   */
   get isAFlaggedMine(): boolean {
     return this.hasFlag && this.hasMine && this.isHidden;
   }
+  /**
+   * Determines whether the cell is displayed and not a mine.
+   * @returns `true` if the cell is not hidden and does not contain a mine; otherwise, `false`.
+   */
   get isDisplayedAndNotAMine(): boolean {
     return !this.isHidden && !this.hasMine;
   }

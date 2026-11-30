@@ -1,6 +1,6 @@
 import { Component, input, ChangeDetectionStrategy } from "@angular/core";
-import { BoardState, Scoreboard } from "../classes/index.js";
-import { MynsweeprService } from "../mynsweepr.service.js";
+import { BoardState, Scoreboard } from "@classes";
+import { MynsweeprService } from "../mynsweepr.service";
 
 @Component({
   selector: "app-scoreboard",
@@ -11,7 +11,7 @@ import { MynsweeprService } from "../mynsweepr.service.js";
 })
 export class ScoreboardComponent {
   public readonly scoreboard = input<Scoreboard>();
-  public highscore: string = "00:00:00";
+  public highscore: string = this.scoreboard()?.highScore ?? "00:00:00";
   private board: BoardState = new BoardState();
 
   constructor(private boardSvc: MynsweeprService) {

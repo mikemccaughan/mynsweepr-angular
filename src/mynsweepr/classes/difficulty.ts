@@ -1,8 +1,16 @@
 import { EventEmitter } from "@angular/core";
 
+/**
+ * Represents the difficulty settings for the Minesweeper game, including the type, width, and height of the game board.
+ * It provides event emitters to notify subscribers when any of these properties change, allowing for dynamic updates in the game state.
+ */
 export class Difficulty {
+  /** Emitted when the difficulty type changes. */
   typeChanged: EventEmitter<string>;
   private typeField: string = "9"; // Default value
+  /** 
+   * Gets the difficulty type. 
+  */
   public get type(): string {
     return this.typeField;
   }
@@ -13,8 +21,13 @@ export class Difficulty {
     }
   }
 
+  /** Emitted when the game board width changes. */
   widthChanged: EventEmitter<number>;
   private widthField: number = 9; // Default value
+  /**
+   * Gets or sets the width of the game board. When set, it also checks if the width and height correspond to a standard difficulty type.
+   * If they do, it updates the `type` property accordingly. If not, it sets the `type` to "?" to indicate a custom size.
+   */
   public get width(): number {
     return this.widthField;
   }
@@ -34,8 +47,13 @@ export class Difficulty {
     }
   }
 
+  /** Emitted when the game board height changes. */
   heightChanged: EventEmitter<number>;
   private heightField: number = 9; // Default value
+  /**
+   * Gets or sets the height of the game board. When set, it also checks if the width and height correspond to a standard difficulty type.
+   * If they do, it updates the `type` property accordingly. If not, it sets the `type` to "?" to indicate a custom size.
+   */
   public get height(): number {
     return this.heightField;
   }
@@ -61,6 +79,10 @@ export class Difficulty {
     this.heightChanged = new EventEmitter<number>();
   }
 
+  /**
+   * Serializes the Difficulty instance to a JSON string, including its type, width, and height properties.
+   * @returns A JSON string representation of the Difficulty instance.
+   */
   toJSON() {
     return JSON.stringify({
       type: this.type,

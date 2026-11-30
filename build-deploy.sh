@@ -1,6 +1,6 @@
 #!/bin/bash
 npmCheckUpdatesAndInstall() {
-    touch ./yarn.log; yarn dlx npm-check-updates -u -x /^@angular\/.*$/ /^typescript$/; yarn install > ./yarn.log; return 0;
+    touch ./yarn.log; yarn set version stable; yarn install > ./yarn.log; yarn dlx npm-check-updates -u -x /^@angular\/.*$/ /^typescript$/ &> ./yarn.log; yarn install &> ./yarn.log; return 0;
 }
 updateBrowsersList() {
     touch ./update-browserslist-db.log; yarn dlx update-browserslist-db@latest > ./update-browserslist-db.log; if $(grep -q "Error Command failed:" "./update-browserslist-db.log"); then echo "Error updating browserslist database. Trying again..."; yarn dlx update-browserslist-db@latest &> ./update-browserslist-db.log; else echo "Browserslist database updated successfully."; fi; return 0;
@@ -12,6 +12,6 @@ build() {
     touch ./ng-build.log; node ./node_modules/@angular/cli/bin/ng.js build -c production > ./ng-build.log;
 }
 deploy() {
-    rm -r ../publish/mynsweepr-angular; cp -r dist/mynsweepr-angular/browser/ ../publish/mynsweepr-angular/; 
+    rm -r ../publish/mynsweepr-angular22; cp -r dist/mynsweepr-angular22/browser/ ../publish/mynsweepr-angular22/; 
 }
-npmCheckUpdatesAndInstall && updateBrowsersList && build && deploy && echo "DONE with ${dirname $PWD}";
+yyanpmCheckUpdatesAndInstall && updateBrowsersList && build && deploy && echo "DONE with ${dirname $PWD}";
