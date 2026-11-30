@@ -10,7 +10,7 @@
     "test": "ng test"
   },
   "private": true,
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "dependencies": {
     "@angular/common": "^22.2.0",
     "@angular/compiler": "^22.2.0",
@@ -28,6 +28,7 @@
     "@angular/cli": "^22.2.6",
     "@angular/compiler-cli": "^22.2.0",
     "@azure/static-web-apps-cli": "^2.1.0",
+    "@types/node": "^26.6.11",
     "browserslist": "^4.29.0",
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",

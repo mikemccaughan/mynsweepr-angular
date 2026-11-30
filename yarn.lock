@@ -2489,6 +2489,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/node@npm:^26.6.11":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
+  dependencies:
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
+  languageName: node
+  linkType: hard
+
 "@types/node@npm:^8.5.7":
   version: 8.10.66
   resolution: "@types/node@npm:8.10.66"
@@ -5304,6 +5313,7 @@ __metadata:
     "@angular/platform-browser": "npm:^22.2.0"
     "@angular/router": "npm:^22.2.0"
     "@azure/static-web-apps-cli": "npm:^2.1.0"
+    "@types/node": "npm:^26.6.11"
     browserslist: "npm:^4.29.0"
     jsdom: "npm:^30.0.0"
     prettier: "npm:^3.8.1"
