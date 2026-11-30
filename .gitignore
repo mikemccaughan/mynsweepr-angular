@@ -18,6 +18,7 @@
 *.launch
 .settings/
 *.sublime-workspace
+.yarn/install-state.gz
 
 # Visual Studio Code
 .vscode/*

@@ -9,7 +9,7 @@ updateDependencies() {
     if $(grep -q "high severity vulnerabilities" "./yarn.log") | $(grep -q "Fix the upstream dependency conflict" "./yarn.log"); then echo "High severity vulnerabilities or dependency conflicts found. Please review ./yarn.log for details. Running npm audit fix..."; yarn npm audit fix --force; yarn install --force > ./yarn.log; if $(grep -q "high severity vulnerabilities" "./yarn.log"); then echo "High severity vulnerabilities still found after yarn npm audit fix. Please review ./yarn.log for details."; return 1; else echo "No high severity vulnerabilities found after yarn npm audit fix."; fi; else echo "No high severity vulnerabilities found."; fi; if $(grep -q "high severity vulnerabilities" "./yarn.log") | $(grep -q "Fix the upstream dependency conflict" "./yarn.log"); then echo "High severity vulnerabilities or dependency conflicts found. Please review ./yarn.log for details. Running npm audit fix..."; yarn npm audit fix --force; yarn install --force > ./yarn.log; if $(grep -q "high severity vulnerabilities" "./yarn.log"); then echo "High severity vulnerabilities still found after yarn npm audit fix. Please review ./yarn.log for details."; exit 1; else echo "No high severity vulnerabilities found after npm audit fix."; fi; else echo "No high severity vulnerabilities found."; fi; return 0;
 }
 build() {
-    touch ./ng-build.log; yarn dlx ./node_modules/@angular/cli/bin/ng.js build -c production > ./ng-build.log;
+    touch ./ng-build.log; node ./node_modules/@angular/cli/bin/ng.js build -c production > ./ng-build.log;
 }
 deploy() {
     rm -r ../publish/mynsweepr-angular22; cp -r dist/mynsweepr-angular22/browser/ ../publish/mynsweepr-angular22/; 
