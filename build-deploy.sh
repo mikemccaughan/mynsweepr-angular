@@ -12,6 +12,6 @@ build() {
     touch ./ng-build.log; node ./node_modules/@angular/cli/bin/ng.js build -c production > ./ng-build.log;
 }
 deploy() {
-    rm -r ../publish/mynsweepr-angular22; cp -r dist/mynsweepr-angular22/browser/ ../publish/mynsweepr-angular22/; 
+    rm -r ../publish/mynsweepr-angular; cp -r dist/mynsweepr-angular/browser/ ../publish/mynsweepr-angular/; 
 }
 yyanpmCheckUpdatesAndInstall && updateBrowsersList && build && deploy && echo "DONE with ${dirname $PWD}";
