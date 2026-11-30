@@ -1,7 +1,7 @@
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy, Inject } from "@angular/core";
 import { MynsweeprService } from "./mynsweepr.service.js";
-import { BoardState } from "../mynsweepr/classes/index.js";
-import { DialogComponent, DialogService } from "../app/@shared/components/dialog/index.js";
+import { BoardState } from "@classes";
+import { DialogComponent, DialogService } from "@dialog";
 
 @Component({
   selector: "app-mynsweepr",
@@ -15,6 +15,7 @@ export class MynsweeprComponent implements OnInit {
 
   constructor(
     private mynsweeprSvc: MynsweeprService,
+    @Inject(DialogService)
     private dialogSvc: DialogService,
   ) {
     this.dialogSvc.dialogClosed.subscribe((dialog: DialogComponent) => {
@@ -42,5 +43,5 @@ export class MynsweeprComponent implements OnInit {
     this.dialogSvc.close(id);
   }
 
-  ngOnInit() {}
+  ngOnInit() { }
 }

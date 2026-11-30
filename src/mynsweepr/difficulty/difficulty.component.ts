@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, ChangeDetectionStrategy } from "@angular/core";
-import { BoardState, Difficulty } from "../classes/index.js";
-import { MynsweeprService } from "../mynsweepr.service.js";
+import { BoardState, Difficulty } from "@classes";
+import { MynsweeprService } from "../mynsweepr.service";
 
 @Component({
   selector: "app-difficulty",
@@ -9,7 +9,7 @@ import { MynsweeprService } from "../mynsweepr.service.js";
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-export class DifficultyComponent implements OnInit {
+export class DifficultyComponent {
   // TODO: Skipped for migration because:
   //  Your application code writes to the input. This prevents migration.
   @Input()
@@ -23,6 +23,4 @@ export class DifficultyComponent implements OnInit {
       this.difficulty = board.difficulty;
     });
   }
-
-  ngOnInit() {}
 }

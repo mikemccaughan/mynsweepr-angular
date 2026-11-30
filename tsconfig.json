@@ -1,5 +1,3 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "compileOnSave": false,
   "compilerOptions": {
@@ -12,6 +10,32 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
+    "paths": {
+      "@mynsweepr": [
+        "./src/mynsweepr"
+      ],
+      "@mynsweepr/*": [
+        "./src/mynsweepr/*"
+      ],
+      "@classes": [
+        "./src/mynsweepr/classes"
+      ],
+      "@classes/*": [
+        "./src/mynsweepr/classes/*"
+      ],
+      "@app": [
+        "./src/app"
+      ],
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@dialog": [
+        "./src/app/@shared/components/dialog"
+      ],
+      "@dialog/*": [
+        "./src/app/@shared/components/dialog/*"
+      ]
+    },
     "module": "preserve"
   },
   "angularCompilerOptions": {

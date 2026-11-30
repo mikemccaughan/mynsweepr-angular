@@ -1,6 +1,6 @@
 import { Component, input, ChangeDetectionStrategy } from "@angular/core";
-import { Minecell, Mineboard, BoardState, Utils } from "../classes/index.js";
-import { MynsweeprService } from "../mynsweepr.service.js";
+import { Minecell, Mineboard, BoardState, Utils } from "@classes";
+import { MynsweeprService } from "../mynsweepr.service";
 
 @Component({
   selector: "app-mineboard",
@@ -12,6 +12,12 @@ import { MynsweeprService } from "../mynsweepr.service.js";
 export class MineboardComponent {
   readonly mineboard = input<Mineboard>();
 
+  /**
+   * The `cells` property holds the array of `Minecell` instances that represent the individual cells on the Minesweeper 
+   * game board. It is derived from the `mineboard` input property, which is expected to be an instance of the `Mineboard` class. 
+   * If the `mineboard` is not defined, it defaults to an empty array. This property is used in the component's template to render 
+   * each cell on the board.
+   */
   public readonly cells: Minecell[] = this.mineboard()?.cells ?? [];
   public cell: Minecell = new Minecell();
   public board: BoardState = new BoardState();
@@ -41,7 +47,9 @@ export class MineboardComponent {
     return classes;
   }
 
-  constructor(private boardSvc: MynsweeprService) {
+  constructor(
+    private boardSvc: MynsweeprService
+  ) {
     this.boardSvc.board.subscribe((board: BoardState) => (this.board = board));
   }
 }

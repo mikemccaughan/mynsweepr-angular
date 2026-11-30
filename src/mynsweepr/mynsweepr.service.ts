@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, firstValueFrom, Observable } from "rxjs";
-
-import { BoardState, Coords, Direction, Minecell } from "../mynsweepr/classes/index.js";
+import { BoardState, Coords, Direction, Minecell } from "@classes";
 
 /**
  * Provides methods to manage the game state of Mynsweepr.
@@ -20,7 +19,7 @@ export class MynsweeprService {
    */
   board: Observable<BoardState> = this.boardSource.asObservable();
 
-  constructor() {}
+  constructor() { }
 
   /**
    * Sets the current game board state.
@@ -42,8 +41,8 @@ export class MynsweeprService {
     const cell = board.mineboard.getCell(x, y);
     if (cell) {
       board.mineboard.cells
-        .filter((cel) => cel.index !== cell.index)
-        .forEach((cel) => (cel.isActive = false));
+        .filter((cel: Minecell) => cel.index !== cell.index)
+        .forEach((cel: Minecell) => (cel.isActive = false));
       cell.isActive = true;
       this.setBoard(board);
     }
@@ -233,9 +232,9 @@ export class MynsweeprService {
 
   async showSurroundingCells(board: BoardState, cell: Minecell): Promise<void> {
     const surroundingCells = this.getSurroundingCells(board, cell);
-    const flagCount = surroundingCells.filter((cel) => cel.hasFlag).length;
+    const flagCount = surroundingCells.filter((cel: Minecell) => cel.hasFlag).length;
     if (cell.nearby === 0 || cell.nearby === flagCount) {
-      await Promise.all(surroundingCells.map((cel) => !cel.hasFlag && this.showCell(board, cel)));
+      await Promise.all(surroundingCells.map((cel: Minecell) => !cel.hasFlag && this.showCell(board, cel)));
     }
 
     this.checkForWin(board);

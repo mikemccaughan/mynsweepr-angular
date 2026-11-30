@@ -1,6 +1,7 @@
 {
-  "name": "mynsweepr-angular",
+  "name": "mynsweepr-angular22",
   "version": "0.0.0",
+  "description": "Mynsweepr in Angular 22",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -27,7 +28,8 @@
     "@angular/build": "^22.2.6",
     "@angular/cli": "^22.2.6",
     "@angular/compiler-cli": "^22.2.0",
-    "browserslist": "^4.29.0",
+    "@types/node": "^26.6.11",
+    "browserslist": "^4.29.6",
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",

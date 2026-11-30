@@ -1,7 +1,13 @@
-import { Component, OnInit, Input, ElementRef, ChangeDetectionStrategy } from "@angular/core";
-import { MynsweeprService } from "../mynsweepr.service.js";
-import { BoardState, Direction, Minecell } from "../classes/index.js";
+import { Component, OnInit, Input, ElementRef, ChangeDetectionStrategy, Inject } from "@angular/core";
+import { MynsweeprService } from "@mynsweepr/mynsweepr.service";
+import { BoardState, Direction, Minecell } from "@classes";
 
+/**
+ * MinecellComponent is responsible for rendering a single cell in the Minesweeper game board. 
+ * It handles user interactions such as clicks, double-clicks, right-clicks, and keyboard events to 
+ * reveal cells, flag them, or navigate through the board. The component subscribes to the game state 
+ * from the MynsweeprService to update its display based on the current state of the game.
+ */
 @Component({
   selector: "app-minecell",
   templateUrl: "./minecell.component.html",
@@ -31,6 +37,7 @@ export class MinecellComponent implements OnInit {
   private needToUpdateState: boolean = true;
 
   constructor(
+    @Inject(MynsweeprService)
     private boardSvc: MynsweeprService,
     private button: ElementRef,
   ) {
@@ -40,7 +47,7 @@ export class MinecellComponent implements OnInit {
     });
   }
 
-  ngOnInit() {}
+  ngOnInit() { }
 
   updateState() {
     // get currrent cell
