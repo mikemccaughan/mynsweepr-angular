@@ -12,6 +12,6 @@ build() {
     touch ./ng-build.log; node ./node_modules/@angular/cli/bin/ng.js build -c production > ./ng-build.log;
 }
 deploy() {
-    rm -r ../publish/mynsweepr-angular; cp -r dist/mynsweepr-angular/browser/ ../publish/mynsweepr-angular/; 
+    rm -rf ../publish/mynsweepr-angular; cp -ru dist/mynsweepr-angular/browser/ ../publish/mynsweepr-angular/; rm -rf ../../publish/mynsweepr-angular; cp -ru dist/mynsweepr-angular/browser/ ../../publish/mynsweepr-angular/; 
 }
 yarnCheckUpdatesAndInstall && updateBrowsersList && build && deploy && echo "DONE";

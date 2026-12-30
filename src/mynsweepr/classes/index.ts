@@ -7,3 +7,4 @@ export { type ITimer, Timer } from "./timer.js";
 export { Coords } from "./coords.js";
 export { Direction } from "./direction.js";
 export { Utils } from "./utils.js";
+export type IEventEmitter<T> = { handle: (e: T) => void, emit: (e: T) => void };
